@@ -1,30 +1,21 @@
 
-// #!/usr/bin/env node
-
 import { Command } from "commander";
+
+import { testDatabaseConnection } from "./core/connection-manager.js";
 
 const program = new Command();
 
 program
   .name("dbvault")
-  .description(
-    "Universal database backup and restore CLI"
-  )
+  .description("Universal database backup and restore CLI")
   .version("0.1.0");
 
 program
   .command("backup")
   .description("Create a database backup")
   .option("-d, --database <name>", "Database connection name")
-  .option(
-    "-t, --type <type>",
-    "Backup type: full, incremental, differential",
-    "full"
-  )
-  .option(
-    "-o, --output <directory>",
-    "Backup output directory"
-  )
+  .option("-t, --type <type>", "Backup type", "full")
+  .option("-o, --output <directory>", "Backup output directory")
   .action((options) => {
     console.log("Backup command received");
     console.log(options);
@@ -39,14 +30,14 @@ program
     console.log("Backup file:", backupFile);
   });
 
-program
+const dbCommand = program
   .command("db")
-  .description("Manage database connections")
+  .description("Manage database connections");
+
+dbCommand
   .command("test")
   .description("Test database connectivity")
-  .action(() => {
-    console.log("Database connection testing will be implemented next.");
-  });
+  .action(testDatabaseConnection);
 
 program
   .command("list")
